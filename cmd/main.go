@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -17,7 +18,7 @@ import (
 func main() {
 	mux := http.NewServeMux()
 	server := &http.Server{
-		Addr:    ":8080",
+		Addr:    ":18080",
 		Handler: mux,
 	}
 
@@ -30,6 +31,14 @@ func main() {
 	mux.HandleFunc("GET /health", handler.Health)
 	mux.HandleFunc("POST /payments", paymentHandler.CreatePayment)
 	mux.HandleFunc("GET /get/{id}", paymentHandler.GetByID)
+	mux.HandleFunc("DELETE /payment/{id}", paymentHandler.DeletePayment)
+
+	mux.HandleFunc("GET /slow", func(w http.ResponseWriter, r *http.Request) {
+		log.Println("slow request started")
+		time.Sleep(8 * time.Second)
+		fmt.Fprintln(w, "slow request completed")
+		log.Println("slow request completed")
+	})
 
 	//graceful shutdown
 	shutdownChan := make(chan os.Signal, 1)

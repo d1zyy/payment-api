@@ -41,3 +41,15 @@ func (r *MemoryPaymentRepository) GetByID(ctx context.Context, id int) (model.Pa
 
 	return model.Payment{}, model.ErrPaymentNotFound
 }
+
+func (r *MemoryPaymentRepository) DeletePayment(ctx context.Context, id int) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	if _, exists := r.payments[id]; !exists {
+		return model.ErrPaymentNotFound
+	}
+
+	delete(r.payments, id)
+	return nil
+}

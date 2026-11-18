@@ -1,0 +1,40 @@
+networks:
+  backend:
+    driver: bridge
+
+services:
+  payment-api:
+    image: 127.0.0.1:5000/payment-api:v2
+    container_name: payment-api-lab
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    stop_grace_period: 15s
+    cpus: 0.5
+    mem_limit: 64m
+    networks:
+      - backend
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18080/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+      start_period: 5s
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:18082:80"
+    volumes:
+      - /home/artem/docker-lab/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      payment-api:
+        condition: service_healthy
+    networks:
+      - backend
+
+

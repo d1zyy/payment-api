@@ -3,6 +3,8 @@
 
 # Переменные окружения
 .env
+.env.*
+!.env.example
 
 # Логи
 *.log
@@ -13,3 +15,8 @@ coverage.out
 # IDE
 .vscode/
 .idea/
+
+/payment-api
+*~
+.dockerignore
+
