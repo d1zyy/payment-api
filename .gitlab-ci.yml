@@ -1,7 +1,7 @@
 inspect-environment:
   image: alpine:3.23
   tags:
-    - ubuntu-lab
+    - ubuntu-pay
   script:
     - echo "Mi first GitLab job"
     - whoami
