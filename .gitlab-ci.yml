@@ -1,0 +1,9 @@
+inspect-environment:
+  image: alpine:3.23
+  tags:
+    - ubuntu-lab
+  script:
+    - echo "Mi first GitLab job"
+    - whoami
+    - pwd
+    - ls -la
