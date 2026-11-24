@@ -3,7 +3,5 @@ inspect-environment:
   tags:
     - ubuntu-pay
   script:
-    - echo "Mi first GitLab job"
-    - whoami
-    - pwd
-    - ls -la
+    - go version
+    - go test ./...
