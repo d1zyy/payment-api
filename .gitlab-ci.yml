@@ -1,5 +1,5 @@
 inspect-environment:
-  image: alpine:3.23
+  image: golang:1.26-alpine
   tags:
     - ubuntu-pay
   script:
