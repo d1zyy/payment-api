@@ -121,7 +121,7 @@ func TestPaymentHandler_DeletePayment_OK(t *testing.T) {
 
 	req := httptest.NewRequest(
 		http.MethodDelete,
-		fmt.Sprintf("/payments/%s", created.ID),
+		fmt.Sprintf("/payments/%d", created.ID),
 		nil,
 	)
 
