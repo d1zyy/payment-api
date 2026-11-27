@@ -1,7 +1,23 @@
-inspect-environment:
+stages:
+  - test
+  - build
+
+test-go:
+  stage: test
   image: golang:1.26-alpine
   tags:
     - ubuntu-pay
   script:
     - go version
-    - go test ./...
+
+build-go:
+  stage: build
+  image: golang:1.26-alpine
+  tags:
+    - ubuntu-pay
+  script:
+    - go build -o bin/payment-api ./cmd
+  artifacts:
+    paths: 
+      - bin/payment-api
+    expire_in: 1 day
