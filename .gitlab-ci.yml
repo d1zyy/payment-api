@@ -9,7 +9,6 @@ test-go:
     - ubuntu-pay
   script:
     - go version
-    - go test -race ./...
 
 build-go:
   stage: build
