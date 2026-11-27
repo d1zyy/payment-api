@@ -17,3 +17,7 @@ build-go:
     - ubuntu-pay
   script:
     - go build -o bin/payment-api ./cmd
+  artifacts:
+    paths: 
+      - bin/payment-api
+    expire_in: 1 day
