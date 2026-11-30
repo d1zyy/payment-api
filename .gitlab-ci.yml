@@ -24,6 +24,8 @@ test-go:
     - ubuntu-pay
   script:
     - go version
+    - go env GOMODCACHE GOCACHE
+    - ls -ld .cache .cache/go-mod .cache/go-build
 
 build-go:
   stage: build
