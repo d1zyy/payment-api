@@ -19,4 +19,5 @@ coverage.out
 /payment-api
 *~
 .dockerignore
+/.cache/
 

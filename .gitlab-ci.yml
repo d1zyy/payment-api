@@ -2,6 +2,21 @@ stages:
   - test
   - build
 
+variables:
+  GOMODCACHE: "$CI_PROJECT_DIR/.cache/go-mod"
+  GOCACHE: "$CI_PROJECT_DIR/.cache/go-build"
+
+default:
+  cache: 
+    key:
+      files:
+        - go.mod
+        - go.sum
+    paths:
+      - .cache/go-mod/
+      - .cache/go-build/
+    policy: pull-push
+
 test-go:
   stage: test
   image: golang:1.26-alpine
